@@ -1,8 +1,38 @@
 def add_student(students):
-    N = input("Enter student name: ")
-
-    A = int(input("Enter age: "))
-    M = int(input("Enter marks: "))
+    while True:
+        N = input("Enter student name: ").strip().lower()
+        if N == "":
+            print("Name cannot be empty!")
+        else:
+            exists = False
+            for student in students:
+                if N == student['name'].lower():
+                    exists = True
+            if exists:
+                print("Student already exists")
+            else:
+                break
+            
+    while True:
+        try:
+            A = int(input("Enter age: "))
+            if 1 <= A <= 120:
+                break
+            else:
+                print("enter a number between(0-120)")
+           
+        except ValueError:
+            print("Enter a valid number!")
+    while True:
+        try:
+            M = int(input("Enter marks: "))
+            if M <= 100 and M >= 0:
+                print("Marks added!")
+                break
+            else:
+                print("enter a number between(0-100)")
+        except ValueError:
+            print("Enter a valid number!")
 
     d = {'name': N, 'age': A, 'marks': M}
     students.append(d)
@@ -12,7 +42,7 @@ def add_student(students):
 
 
 def search(students):
-    ser = input("Enter student name to search:").lower()
+    ser = input("Enter student name to search:").lower().strip()
     found = False
     for student in students:
         if ser == student['name'].lower():
