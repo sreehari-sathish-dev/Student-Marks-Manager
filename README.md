@@ -1,29 +1,33 @@
 # Student Marks Manager
 
-A simple command-line application built with Python to manage student records and calculate academic results.
+A Python-based command-line application for managing student records and calculating academic results.
 
 ## Features
 
 - Add student records (name, age and marks)
-- Search for students by name
+- Search students by name (case-insensitive)
 - View all registered students
 - Calculate average marks
 - Find the highest scorer (topper)
+- Input validation for names, ages and marks
+- Prevent duplicate student records
+- Save and load student records using JSON
 - Menu-driven interface
 - Modular code structure
 
 ## Tech Stack
 
 - **Language:** Python
+- **Data Storage:** JSON
 
 ## Project Structure
 
 ```text
 Student-Marks-Manager/
-│
 ├── main.py
 ├── menu.py
 ├── students.py
+├── storage.py
 ├── .gitignore
 └── README.md
 ```
@@ -32,7 +36,8 @@ Student-Marks-Manager/
 |---|---|
 | `main.py` | Application entry point |
 | `menu.py` | Displays and handles the main menu |
-| `students.py` | Handles student operations |
+| `students.py` | Handles student operations and validation |
+| `storage.py` | Handles JSON data storage |
 | `.gitignore` | Specifies files Git should ignore |
 
 ## Installation & Setup
@@ -52,22 +57,22 @@ cd Student-Marks-Manager
 
 ## How to Run
 
-Run the following command:
-
 ```bash
 python main.py
 ```
 
-## Future Improvements
-
-- Save student records using JSON
-- Improve input validation
-- Add more student management features
-
 ## Project Status
 
-**Beta** — Core functionality is implemented. Further improvements are in development.
+**Beta 2** — Core functionality, JSON persistence and input validation are implemented. More features are in development.
+
+## Future Improvements
+
+- Edit student records
+- Delete student records
+- Improve error handling
+- Develop a graphical user interface (GUI)
 
 ---
 
 *Built as part of my journey to becoming a software developer.*
+
